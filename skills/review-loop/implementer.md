@@ -14,6 +14,38 @@ Launch a subagent: "Invoke the `review-loop` skill as the reviewer." Add:
 - **Decisions outside the spec**: every decision in the change where the spec left the point open and the user didn't settle it, one line each.
 - Anything else you were given to check the change against (standards, designs, screenshots).
 
-## Later rounds
+## Each round
 
-Resume the reviewer with the next round's message.
+Put each finding in exactly one bucket. Before you place a PLAUSIBLE finding, confirm it the way its `Confirm by` says; one the confirmation disproves goes to Disagree.
+
+- **Fix**: it is right, and fixing it stays within the spec. A finding that asks to remove work the spec didn't ask for is Fix.
+- **Out of scope**: it is right, but fixing it takes work the spec didn't ask for.
+- **Already decided**: it reopens a decision the user made and brings nothing the user didn't know. With new evidence, it is HITL.
+- **HITL**: only the user can settle it, such as a product or scope question, or a finding the reviewer repeated with a concrete scenario after you disagreed.
+- **Disagree**: it is wrong.
+
+Apply each Fix finding with the smallest change it asks for. Then revert every edit of this round that no finding asked for.
+
+If the round left a HITL finding, finish the round's fixes and end your turn with every HITL question of the round, in prose, for whoever invoked you. When they resume you with the answers, add them to Already decided and apply any change an answer asks for.
+
+Then check Stop. If the loop goes on, resume the reviewer with the next round's message.
+
+## Stop
+
+End the loop when the reviewer answers `NO FINDINGS` or round 5 ends.
+
+## Next round message
+
+- **Changed**: every path you changed this round.
+- **Unfixed**: each finding you didn't fix, as `F<n>`, its bucket and a one-line reason.
+- **Already decided**: decisions the user made since the last round.
+
+## Final report
+
+Run the repo's checks (typecheck, tests, lint), then end with only:
+
+- **Checks**: the status of each check.
+- **Decisions outside the spec**: the round 1 list, updated with what the loop changed.
+- **Out of scope**: the findings placed there, as follow-ups.
+- **HITL**: each question raised and its answer.
+- If the loop ended at round 5, one line saying so.
