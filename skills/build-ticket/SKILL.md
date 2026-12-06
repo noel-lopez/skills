@@ -60,7 +60,7 @@ Done when `git status --porcelain` is empty and the branch carries the planned c
 
 In a straight-to-default repo, `git push`.
 
-Otherwise, resume the implementer: "Invoke the `github-pr` skill, stop at its approval gate and answer with the title, the base and the description. If the run left evidence, such as screenshots or videos, end the description with a section that shows it, named and laid out as the repo's verification skill says; without one, embed each file by its path relative to the evidence folder." Write the description to a file outside the repo, `git push -u origin <branch>`, then `gh pr create --assignee @me --base <base> --title "<title>" --body-file <absolute path>`. When the description embeds evidence, run `gh pr create` from the evidence folder so gh resolves the relative paths, and add one `--attach` per file (the `gh-attach` skill if you have it). The user's OK in step 4 covers the upload.
+Otherwise, resume the implementer: "Invoke the `github-pr` skill, stop at its approval gate and answer with the title, the base and the description." Write the description to a file outside the repo, `git push -u origin <branch>`, then `gh pr create --assignee @me --base <base> --title "<title>" --body-file <file>`. If the description embeds local files, attach them as the `gh-attach` skill says; the user's OK in step 4 covers the upload.
 
 Done when the user has the PR link and its base, or the pushed commits.
 
