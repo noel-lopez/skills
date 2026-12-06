@@ -28,7 +28,7 @@ Done when it reports the ticket implemented.
 
 ## 3. Review loop
 
-Launch a subagent, the implementer: "Invoke the `review-loop` skill." Add:
+Launch a fresh subagent, the implementer: "Invoke the `review-loop` skill." Add:
 
 - **Spec**: the ticket reference.
 - **Already decided**: the user's answers to the questions the build escalated, one line each.
