@@ -10,8 +10,8 @@ Launch a subagent: "Invoke the `review-loop` skill as the reviewer." Add:
 
 - **Spec**: the ticket reference, or, without a ticket, a summary of what was asked.
 - **Scope**: what to review, when it isn't every uncommitted change.
-- **Already decided**: decisions the user made during this run, one line each.
-- **Decisions outside the spec**: every decision in the change where the spec left the point open and the user didn't settle it, one line each.
+- **Already decided**: every decision the user made, whether you were given it or the user made it during this run, one line each.
+- **Decisions outside the spec**: every decision in the change where the spec left the point open and the user didn't settle it, drawn from the diff and from what you were given, one line each.
 - Anything else you were given to check the change against (standards, designs, screenshots).
 
 ## Each round
@@ -42,7 +42,7 @@ End the loop when the reviewer answers `NO FINDINGS` or round 5 ends.
 
 ## Final report
 
-Run the repo's checks (typecheck, tests, lint), then end with only:
+Run the repo's checks (typecheck, tests, lint). Then end with only the sections below, one line per item. Leave out an empty section, except Checks.
 
 - **Checks**: the status of each check.
 - **Decisions outside the spec**: the round 1 list, updated with what the loop changed.
