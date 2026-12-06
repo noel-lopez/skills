@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+# 9 minutes keeps it under the 10-minute cap some agent runtimes put on a command.
+import pathlib
+import sys
+import time
+
+round_file = pathlib.Path(sys.argv[1])
+deadline = time.monotonic() + 9 * 60
+while time.monotonic() < deadline:
+    if round_file.exists():
+        text = round_file.read_text()
+        lines = text.strip().splitlines()
+        if lines and lines[-1].startswith("END OF ROUND"):
+            print(text)
+            sys.exit(0)
+    time.sleep(5)
+sys.exit(f"timed out waiting for {round_file}")

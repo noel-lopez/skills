@@ -2,12 +2,19 @@
 
 You own the change, whether or not you wrote it. A reviewer subagent reviews it in rounds, and you fix each finding or give a reason for leaving it.
 
-After launching or resuming the reviewer, wait for its answer before doing anything else. It may arrive as a separate message, and your turn isn't over until it does.
+## Talking to the reviewer
+
+Before round 1, make a new temporary directory outside the repo, the round directory. The reviewer writes each round's answer to `round-<n>.md` there. A new loop with the same reviewer keeps the round directory and goes on with the numbering.
+
+After launching or resuming the reviewer, run [`scripts/wait-round`](scripts/wait-round), from this skill's folder, with `<round directory>/round-<n>.md`, and wait for it to exit. Give the command a timeout of at least 10 minutes: it waits up to 9 and prints the round once the reviewer has written it. If it exits with `timed out`, run it once more. Take the round from what it prints; the reviewer's reply may arrive late or never.
+
+**Fallback.** When the reviewer can't be resumed, or the second wait times out, launch a new reviewer for the round with the round 1 message and, after round 1, the next round message with Unfixed covering every round so far. From then on, it is the reviewer.
 
 ## Round 1 message
 
 Launch a subagent: "Invoke the `review-loop` skill as the reviewer." Add:
 
+- **Round directory**: its path.
 - **Spec**: the ticket reference, or, without a ticket, a summary of what was asked.
 - **Scope**: what to review, when it isn't every uncommitted change.
 - **Already decided**: every decision the user made, whether you were given it or the user made it during this run, one line each.
@@ -32,20 +39,23 @@ Then check Stop. If the loop goes on, resume the reviewer with the next round's 
 
 ## Stop
 
-End the loop when the reviewer answers `NO FINDINGS` or round 5 ends.
+End the loop when a round reads `NO FINDINGS` or the loop's fifth round ends.
 
 ## Next round message
 
+- **Round**: its number.
 - **Changed**: every path you changed this round.
 - **Unfixed**: each finding you didn't fix, as `F<n>`, its bucket and a one-line reason.
 - **Already decided**: decisions the user made since the last round.
 
 ## Final report
 
-Run the repo's checks (typecheck, tests, lint). Then end with only the sections below, one line per item. Leave out an empty section, except Checks.
+Run the repo's checks (typecheck, tests, lint). Then make your final message only the sections below. Each item is one sentence. Leave out an empty section, except Checks.
 
+- **Answers**: the answer to each question from whoever invoked you.
 - **Checks**: the status of each check.
-- **Decisions outside the spec**: the round 1 list, updated with what the loop changed.
+- **Decisions outside the spec**: the round 1 list, plus each fix that changed behavior, as a decision.
 - **Out of scope**: the findings placed there, as follow-ups.
 - **HITL**: each question raised and its answer.
-- If the loop ended at round 5, one line saying so.
+- If the loop ended at its fifth round, one sentence saying so.
+- For each round that fell back to a new reviewer, one sentence saying why.
