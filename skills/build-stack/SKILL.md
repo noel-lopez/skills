@@ -16,7 +16,7 @@ Translate everything a subagent sends you for the user into the user's language,
 
 Then run [`scripts/check-stale-stacks`](scripts/check-stale-stacks) from the repo root: any output stops the run, naming each stack it lists.
 
-Then run `but setup`, then `but pull`.
+Then note the current branch as the **original branch**, run `but setup`, then `but pull`.
 
 ## 2. Stack
 
@@ -38,7 +38,7 @@ Done when every ticket has its atomic commits or is stopped.
 
 ## 4. Ticket pipeline
 
-**Matching** a `Files:` list: every listed path shows in `but diff`, and no other ticket in flight claims it. A failed match stops the ticket. [`scripts/cli-ids`](scripts/cli-ids) `<path>...` prints the IDs of matched paths.
+**Matching** a `Files:` list: every listed path shows in `but diff`, and no other ticket in flight claims it. A failed match stops the ticket. [`scripts/cli-ids`](scripts/cli-ids) `<path>...` prints the IDs of matched paths. Pass them as `$(scripts/cli-ids <path>...)` inside the `but` command itself, since zsh keeps an unquoted variable as one word.
 
 ### 4.1 Build
 
@@ -127,4 +127,4 @@ Done when `but status -fv` shows the new commit on its branch, the branches abov
 
 ## 10. Teardown
 
-Offer the teardown whenever the review looks finished, and on the user's go-ahead `but unapply` every applied stack, then run `but teardown --checkout-to <top-branch>`, so no stack stays marked in the workspace, and `git branch -D gitbutler/workspace gitbutler/target`. Report the stack branches left behind.
+Offer the teardown whenever the review looks finished, and on the user's go-ahead `but unapply` every applied stack, then run `but teardown --checkout-to <original-branch>`, so no stack stays marked in the workspace, and `git branch -D gitbutler/workspace gitbutler/target`. Then `git fetch` and report the branch the working tree is on, how many commits it is behind its upstream or that it has no upstream, and the stack branches still in the repo.
