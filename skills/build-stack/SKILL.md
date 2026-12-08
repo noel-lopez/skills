@@ -30,7 +30,7 @@ Done when `but status` shows a single stack holding every branch in that order.
 
 A ticket is **ready** when every blocker is satisfied. Launch the pipeline of every ready ticket at once, with no concurrency cap. A ticket is **in flight** from its launch until its atomic commits, and **claims** every path in the `Files:` lists it reports.
 
-An escalated **overlap** makes the ticket **wait on** the in-flight ticket whose `Files:` list claims that path, as one more blocker. If its branch sits below the blocker's, `but move <branch> --above <blocker-branch>`. Once that blocker is satisfied, resume the same subagent with "Overlap resolved: build on top." and its pipeline continues.
+An escalated **overlap** makes the ticket **wait on** the in-flight ticket whose `Files:` list claims that path, as one more blocker; while no `Files:` list claims the path yet, hold the escalation until one does. If its branch sits below the blocker's, `but move <branch> --above <blocker-branch>`. Once that blocker is satisfied, resume the same subagent with "Overlap resolved: build on top." and its pipeline continues.
 
 An escalated **environment need** (an install, a build, the apps running) is yours to meet: do it, then resume the same subagent with "Environment ready."
 
@@ -38,7 +38,7 @@ Done when every ticket has its atomic commits or is stopped.
 
 ## 4. Ticket pipeline
 
-**Matching** a `Files:` list: every listed path shows in `but diff`, and no other ticket in flight claims it. A failed match stops the ticket. [`scripts/cli-ids`](scripts/cli-ids) `<path>...` prints the IDs of matched paths. Pass them as `$(scripts/cli-ids <path>...)` inside the `but` command itself, since zsh keeps an unquoted variable as one word.
+**Matching** a `Files:` list: every listed path shows in `but diff`, and no other ticket in flight claims it. A failed match stops the ticket. [`scripts/cli-ids`](scripts/cli-ids) `<path>...` prints the file IDs of matched paths. Pass them as `$(scripts/cli-ids <path>...)` inside the `but` command itself, since zsh keeps an unquoted variable as one word.
 
 ### 4.1 Build
 
@@ -46,19 +46,19 @@ Launch a subagent with [`briefs/build.md`](briefs/build.md).
 
 ### 4.2 WIP commit
 
-Match the `Files:` list, then `but commit -b <branch> -m "wip(#<ticket-number>)" <hunk-ids>`, and keep the change ID it prints.
+Match the `Files:` list, then `but commit -b <branch> -m "wip(#<ticket-number>)" <file-ids>`, and keep the change ID it prints.
 
 Done when no listed path remains in `but diff`.
 
 ### 4.3 Review loop
 
-Launch a fresh subagent, the implementer, with the loop message of [`briefs/implementer.md`](briefs/implementer.md). When it ends its turn with HITL questions, resume it with the HITL message. Once it sends its final report, match its `Files:` list, an empty list included, and `but amend -t <wip-change-id> <hunk-ids>` when there are changes.
+Launch a fresh subagent, the implementer, with the loop message of [`briefs/implementer.md`](briefs/implementer.md). When it ends its turn with HITL questions, resume it with the HITL message. Once it sends its final report, match its `Files:` list, an empty list included, and `but amend -t <wip-change-id> <file-ids>` when there are changes.
 
 Done when no listed path remains in `but diff`.
 
 ### 4.4 Prune comments
 
-Resume the implementer with the prune message of [`briefs/implementer.md`](briefs/implementer.md). Match its `Files:` list, an empty list included, and `but amend -t <wip-change-id> <hunk-ids>` when there are changes.
+Resume the implementer with the prune message of [`briefs/implementer.md`](briefs/implementer.md). Match its `Files:` list, an empty list included, and `but amend -t <wip-change-id> <file-ids>` when there are changes.
 
 Done when no listed path remains in `but diff`.
 
@@ -70,7 +70,7 @@ Done when every change in `but diff <branch>` belongs to exactly one planned com
 
 ### 4.6 Replace the WIP
 
-`but uncommit <wip-change-id>`, then one `but commit -b <branch> -m "<message>" <hunk-ids>` per planned commit, in plan order.
+`but uncommit <wip-change-id>`, then one `but commit -b <branch> -m "<message>" <ids>` per planned commit, in plan order, naming file IDs, or for a file the plan splits across commits, the hunk IDs `but diff` prints.
 
 Done when `but status -fv` shows the branch carrying exactly the planned commits in order and no WIP, and none of the ticket's paths remain in `but diff`.
 
@@ -119,7 +119,7 @@ Report:
 The repo stays in workspace mode. For each piece of feedback on a PR:
 
 1. Resume that ticket's implementer with the feedback message of [`briefs/implementer.md`](briefs/implementer.md), and resume its HITL questions with the HITL message.
-2. Match its `Files:` list, then `but commit -b <branch> -m "<message>" <hunk-ids>`: always a new commit on top of the branch, leaving published commits untouched.
+2. Match its `Files:` list, then `but commit -b <branch> -m "<message>" <file-ids>`: always a new commit on top of the branch, leaving published commits untouched.
 3. `but push <top-branch>`, without `--with-force` or `--skip-force-push-protection`.
 4. Resume the implementer with the PR message of [`briefs/implementer.md`](briefs/implementer.md), write its answer to a file outside the repo, and `gh pr edit <branch> --title "<title>" --body-file <file>`.
 
