@@ -10,7 +10,7 @@ Carry one ticket through a `build` subagent and a `review-loop` subagent to atom
 
 In a repo whose convention is to commit straight to the default branch, the commits land there and the push replaces the PR: steps 1 and 7 say how.
 
-At any step, a product question a subagent escalates goes to the user, and its answer resumes that same subagent.
+At any step, a subagent may escalate a product question or an environment need only the user can meet (credentials, a login, access to a service). Pass it to the user and resume that same subagent with the user's reply.
 
 Translate everything a subagent sends you for the user into the user's language, and everything the user says for a subagent into English, changing nothing else.
 

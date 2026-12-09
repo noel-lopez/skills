@@ -34,6 +34,8 @@ An escalated **overlap** makes the ticket **wait on** the in-flight ticket whose
 
 An escalated **environment need** (an install, a build, the apps running) is yours to meet: do it, then resume the same subagent with "Environment ready."
 
+An escalated **user question** is a product question outside the implementer's HITL questions, or an environment need only the user can meet (credentials, a login, access to a service). Pass it to the user the moment it arrives, naming its ticket. The ticket waits on the user as one more blocker until the user replies, and step 3 stays open while it waits. Then resume the same subagent with "Reply: <the user's reply>."
+
 Done when every ticket has its atomic commits or is stopped.
 
 ## 4. Ticket pipeline
@@ -76,13 +78,13 @@ Done when `but status -fv` shows the branch carrying exactly the planned commits
 
 ## 5. Stopping a ticket
 
-A ticket stops when one of its subagents fails or, outside the implementer's HITL questions, escalates a product question, when a match fails, or when one of its `but` writes fails.
+A ticket stops when one of its subagents fails, when a match fails, or when one of its `but` writes fails.
 
 For each stopped ticket:
 
 1. Stop its running subagent, if any, and stop every ticket that depends on it, transitively.
 2. If it has a branch, commit its claimed paths still in `but diff` as `wip(#<ticket-number>)` on that branch, then `but move <branch> --unstack`.
-3. Record the ticket, its branch, and the reason, quoting any escalated question.
+3. Record the ticket, its branch, and the reason.
 
 The rest of the spec keeps running.
 

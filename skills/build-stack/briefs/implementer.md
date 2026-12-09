@@ -9,6 +9,7 @@ Invoke the `review-loop` skill. Add:
 - **Spec**: `<ticket reference>`.
 - **Scope**: `but diff <branch>`, where the ticket's build is committed as a WIP on GitButler branch `<branch>`, plus the implementer's uncommitted changes.
 - **Build summary**: the build subagent's final summary, verbatim, as input for Decisions outside the spec.
+- **Already decided**: the user's replies to the questions this ticket's build escalated, one line each.
 
 Add to your reviewer's round 1 message: "Other agents edit files outside the Scope in this working directory. A red check caused only by those files is not a finding. When a check needs an install or a build, say so in the round instead of running it."
 
@@ -16,7 +17,7 @@ After the sections of your final report, add a `Files:` section: every path you 
 
 ## HITL message
 
-No user is available. Keep the code as it stands, place each question in Unfixed as left for the user in the PR, and in your final report list it under Decisions outside the spec with the option you kept.
+Keep the code as it stands, place each question in Unfixed as left for the user in the PR, and in your final report list it under Decisions outside the spec with the option you kept.
 
 ## Prune message
 
